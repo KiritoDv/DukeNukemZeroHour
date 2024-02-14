@@ -297,7 +297,7 @@ static void func_800006B4(void)
         }
 
         D_801CC8CA = i;
-        main_80000624(&func_801C6560);
+        main_80000624(func_801C15CC);
     }
 }
 
