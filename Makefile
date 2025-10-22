@@ -12,6 +12,8 @@ EXTERN       ?= 1
 MODERN       ?= 0
 AVOID_UB     ?= 0
 
+find-command = $(shell which $(1) 2>/dev/null)
+
 # Fail early if baserom does not exist
 ifeq ($(wildcard $(BASEROM)),)
 $(error Baserom `$(BASEROM)' not found.)
@@ -70,6 +72,7 @@ SPLAT_YAML := $(VERSION_DIR)/$(TARGET).yaml
 SPLAT      := splat split $(SPLAT_YAML)
 DIFF       := diff
 EXTRACT	   := $(PYTHON) tools/scripts/extract_assets.py
+TORCH	  := tools/torch/cmake-build-release/torch
 
 CROSS    := mips-linux-gnu-
 AS       := tools/gcc_2.7.2/$(DETECTED_OS)/as
@@ -185,14 +188,23 @@ distclean: clean
 	$(V)rm -f data.c*
 	$(V)rm -f *.til
 
-setup: distclean split
+setup: distclean split torch
 
 split:
 	$(V)$(SPLAT)
 
+torch:
+	@echo "Building torch..."
+	@$(MAKE) -s -C tools/torch type=release -j$(N_THREADS)
+
 extract:
 	make -C tools/libEDL
 	$(V)$(EXTRACT)
+
+assets:
+	@echo "Extracting assets from ROM..."
+	rm -rf src/assets torch.hash.yml
+	@$(TORCH) code $(BASEROM)
 	
 compare:
 	$(V)$(PYTHON) tools/scripts/first_diff.py -v $(VERSION)
@@ -242,7 +254,7 @@ endif
 
 ### Make Settings ###
 
-.PHONY: all clean distclean setup split compare extract
+.PHONY: all clean distclean setup split compare extract assets
 
 # Remove built-in implicit rules to improve performance
 MAKEFLAGS += --no-builtin-rules

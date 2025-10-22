@@ -1,0 +1,20 @@
+# Supported Duke Nukem Zero Hour Versions: US
+
+de4db292cc6cf5dd1dd1d3c9700cf8e5c3078410:
+  name: Duke Nukem Zero Hour (U) (V1.0)
+  path: def/us
+  config:
+    gbi: F3DEX2
+    sort: OFFSET
+    output:
+      binary: dnzh.otr
+      code: src/assets
+      headers: include/assets
+      modding: mods/assets
+    # enums:
+    #   - include/sf64object.h
+    #   - include/sf64level.h
+    #   - include/sf64mesg.h
+    #   - include/sf64audio_external.h
+    #   - include/sf64event.h
+    #   - include/sf64player.h

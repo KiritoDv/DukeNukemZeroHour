@@ -21,3 +21,4 @@ __pycache__/
 *.cfg
 .env
 sessionid
+torch.hash.yml

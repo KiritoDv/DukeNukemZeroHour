@@ -1,0 +1,11 @@
+:config:
+  individual_data_incs: true
+  header:
+    code:
+      - '#include "ld_symbols.h"'
+      - '#include "static/mapinfo.h"'
+    header:
+      - '#include "common.h"'
+
+map_info:
+  { type: DKZH:MAP_INFO_TABLE, count: 38, offset: 0x11CA70, symbol: gMapInfo }
